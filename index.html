@@ -16,34 +16,71 @@
 </head>
 <body>
 
-  <header class="cabecera">
-    <a class="marca" href="index.html" aria-label="discrit, página principal">
+<header class="cabecera">
+  <a class="marca" href="#inicio" aria-label="discrit, inicio">
       <img src="./imagenes/logo.svg" alt="">
-      <span>discrit</span>
-    </a>
+    <span>discrit</span>
+  </a>
 
-    <nav>
-      <ul class="menu">
-        <li><a href="index.html" class="activo">Página principal</a></li>
-        <li><a href="productos.html">Productos</a></li>
-        <li><a href="contacto.html">Contactos</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav>
+    <ul class="menu">
+      <li><a href="#inicio">Página principal</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <main class="portada">
+<main>
+  <!-- 1. PORTADA -->
+  <section id="inicio" class="portada">
     <img src="./imagenes/fondo.png" alt="discrit">
     <div class="portada-contenido">
       <h1>Menos Ruido más identidad</h1>
       <p>Descubre la colección de discrit: productos pensados para el día a día.</p>
-      <a class="boton" href="productos.html">Ver productos</a>
+      <a class="boton" href="#productos">Ver productos</a>
     </div>
-  </main>
+  </section>
 
-  <footer class="pie">
-    <p><strong>discrit</strong>® · Marca y sitio web registrados.</p>
-    <p>© 2026 discrit. Todos los derechos reservados.</p>
-  </footer>
+  <!-- 2. PRODUCTOS -->
+  <section id="productos" class="seccion">
+    <h2>Productos</h2>
+    <div class="rejilla">
+      <article class="producto">
+        <div class="producto-foto" style="background-image: url('./productos/camiseta.jpeg');"></div>
+        <h3>Camisetas</h3>
+        <p class="precio">18,00 €</p>
+      </article>
+      <article class="producto">
+        <div class="producto-foto" style="background-image: url('./productos/gorro.jpeg');"></div>
+        <h3>Gorros</h3>
+        <p class="precio">11,00 €</p>
+      </article>
+      <article class="producto">
+        <div class="producto-foto" style="background-image: url('./productos/sudadera.jpeg');"></div>
+        <h3>Sudaderas</h3>
+        <p class="precio">28,00 €</p>
+         </article>
+      <article class="producto">
+        <div class="producto-foto" style="background-image: url('./productos/Pantalones.jpeg');"></div>
+        <h3>Pantalones</h3>
+        <p class="precio">15,00 €</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. CONTACTO -->
+  <section id="contacto" class="seccion seccion-contacto">
+    <h2>Contacto</h2>
+    <p>¿Tienes alguna duda? Escríbenos.</p>
+    <a class="boton" href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><strong>discrit</strong>® · Marca y sitio web propia.</p>
+  <p>© 2026 discrit.</p>
+</footer>
 
 </body>
 </html>
