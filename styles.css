@@ -126,7 +126,7 @@ a {
 }
 
 .portada-contenido p {
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-size: clamp(1rem, 2vw, 1.9rem);
   font-weight: 300;
   max-width: 32rem;
   margin-bottom: 2rem;
@@ -157,7 +157,7 @@ a {
 }
 
 .portada-texto p {
-  font-size: 1.4rem;
+  font-size: 1.15rem !important;
   font-weight: 300;
   color: var(--blanco-suave);
   max-width: 28rem;
@@ -260,4 +260,72 @@ a {
   .dibujo-marco {
     max-width: 320px;
   }
+}
+/* El menú se queda fijo arriba al bajar */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* La portada ocupa la pantalla menos el menú */
+.portada {
+  height: calc(100vh - 78px);   /* 78px ≈ alto del menú; ajústalo si hace falta */
+  min-height: 420px;
+}
+
+/* Que al pulsar el menú el título no quede tapado por la cabecera */
+section[id] {
+  scroll-margin-top: 78px;
+}
+
+/* Secciones de contenido */
+.seccion {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 5vw;
+  text-align: center;
+}
+
+.seccion h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+
+/* Productos */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.producto-foto {
+  aspect-ratio: 4 / 5;
+  background: var(--vino-claro);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.producto h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.precio {
+  color: var(--blanco-suave);
+  font-weight: 300;
+}
+
+/* Contacto */
+.seccion-contacto {
+  border-top: 1px solid var(--linea);
+}
+
+.seccion-contacto p {
+  color: var(--blanco-suave);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
 }
