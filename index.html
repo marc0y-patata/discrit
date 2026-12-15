@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>discrit |  Less noise, more identity</title>
+  <title>discrit | Menos ruido más identidad</title>
   <meta name="description" content="discrit: tienda online de productos textiles.">
   <link rel="icon" href="./imagenes/logo_estrella.png" type="image/svg+xml">
 
@@ -36,7 +36,7 @@
   <section id="inicio" class="portada">
     <img src="./imagenes/fondo.png" alt="discrit">
     <div class="portada-contenido">
-      <h1> Less noise, more identity</h1>
+      <h1>Menos Ruido más identidad</h1>
       <p>Descubre la colección de discrit: productos pensados para el día a día.</p>
       <a class="boton" href="#productos">Ver productos</a>
     </div>
@@ -45,28 +45,7 @@
   <!-- 2. PRODUCTOS -->
   <section id="productos" class="seccion">
     <h2>Productos</h2>
-    <div class="rejilla">
-      <article class="producto">
-        <div class="producto-foto" style="background-image: url('./productos/camiseta.jpeg');"></div>
-        <h3>Camisetas</h3>
-        <p class="precio">18,00 €</p>
-      </article>
-      <article class="producto">
-        <div class="producto-foto" style="background-image: url('./productos/gorro.jpeg');"></div>
-        <h3>Gorros</h3>
-        <p class="precio">11,00 €</p>
-      </article>
-      <article class="producto">
-        <div class="producto-foto" style="background-image: url('./productos/sudadera.jpeg');"></div>
-        <h3>Sudaderas</h3>
-        <p class="precio">28,00 €</p>
-         </article>
-      <article class="producto">
-        <div class="producto-foto" style="background-image: url('./productos/Pantalones.jpeg');"></div>
-        <h3>Pantalones</h3>
-        <p class="precio">15,00 €</p>
-      </article>
-    </div>
+    <div class="rejilla" id="rejilla"></div>
   </section>
 
   <!-- 3. CONTACTO -->
@@ -81,6 +60,167 @@
   <p><strong>discrit</strong>® · Marca y sitio web propia.</p>
   <p>© 2026 discrit.</p>
 </footer>
+
+<!-- Ventana de detalle del producto -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="m-nombre">
+    <button class="modal-cerrar" id="m-cerrar" aria-label="Cerrar">×</button>
+
+    <div class="modal-galeria">
+      <div class="modal-foto" id="m-foto"></div>
+      <div class="modal-miniaturas" id="m-minis"></div>
+    </div>
+
+    <div class="modal-info">
+      <h3 id="m-nombre"></h3>
+      <p class="precio" id="m-precio"></p>
+      <p class="modal-desc" id="m-desc"></p>
+
+      <div class="opcion">
+        <span>Color: <b id="m-color-nombre"></b></span>
+        <div class="colores" id="m-colores"></div>
+      </div>
+
+      <div class="opcion">
+        <span>Talla</span>
+        <div class="tallas" id="m-tallas"></div>
+      </div>
+
+      <ul class="modal-detalles" id="m-detalles"></ul>
+
+      <a class="boton" href="#contacto" id="m-comprar">Consultar / Comprar</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== AQUÍ ESTÁN TUS PRODUCTOS ===== */
+const productos = [
+  {
+    nombre: "Camiseta básica",
+    precio: "99,90 €",
+    descripcion: "Camiseta de corte regular, suave y resistente.",
+    tallas: ["S", "M", "L", "XL", "XXL"],
+    detalles: ["100% algodón", "Lavar a 30 °C", "Hecha en España"],
+    colores: [
+      { nombre: "Blanco", hex: "#f5f5f5",
+        fotos: ["img/camiseta-blanca-delante.png", "img/camiseta-blanca-detas.png"] },
+      { nombre: "Negro", hex: "#111111",
+        fotos: ["img/camiseta-negra-delante.png", "img/camiseta-negra-detras.png"] }
+    ]
+  },
+  {
+    nombre: "Sudadera",
+    precio: "99,90 €",
+    descripcion: "Sudadera con capucha, interior suave.",
+    tallas: ["S", "M", "L", "XL", "XXL"],
+    detalles: ["80% algodón, 20% poliéster", "Lavar a 30 °C"],
+    colores: [
+      { nombre: "Vino", hex: "#6b0f1f",
+        fotos: ["img/sudadera-vino-delante.jpeg", "img/sudadera-vino-detras.jpeg"] }
+    ]
+  },
+  {
+    nombre: "Gorro",
+    precio: "99,90 €",
+    descripcion: "Gorro de lana calentito con logotipo bordado.",
+    tallas: ["Única"],
+    detalles: ["100% lana", "Lavar en frio"],
+    colores: [
+      { nombre: "Blanco", hex: "#f5f5f5",
+        fotos: ["img/gorro-blanco.jpeg", "img/gorro-blanco-detalle.jpeg"] }
+    ]
+  }
+];
+/* ===================================== */
+
+const $ = id => document.getElementById(id);
+const modal = $("modal");
+const css = url => `url('${url}')`;
+let actual = null, colorActual = 0;
+
+/* Crear las tarjetas de la rejilla */
+productos.forEach((p, i) => {
+  const tarjeta = document.createElement("button");
+  tarjeta.className = "producto";
+  tarjeta.innerHTML = `
+    <div class="producto-foto" style="background-image:${css(p.colores[0].fotos[0])}"></div>
+    <h3>${p.nombre}</h3>
+    <p class="precio">${p.precio}</p>`;
+  tarjeta.addEventListener("click", () => abrir(i));
+  $("rejilla").appendChild(tarjeta);
+});
+
+function abrir(i) {
+  actual = productos[i];
+  colorActual = 0;
+
+  $("m-nombre").textContent = actual.nombre;
+  $("m-precio").textContent = actual.precio;
+  $("m-desc").textContent = actual.descripcion;
+  $("m-detalles").innerHTML = actual.detalles.map(d => `<li>${d}</li>`).join("");
+
+  // Tallas
+  $("m-tallas").innerHTML = "";
+  actual.tallas.forEach(t => {
+    const b = document.createElement("button");
+    b.textContent = t;
+    b.addEventListener("click", () => {
+      $("m-tallas").querySelectorAll("button").forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel");
+    });
+    $("m-tallas").appendChild(b);
+  });
+
+  // Colores
+  $("m-colores").innerHTML = "";
+  actual.colores.forEach((c, n) => {
+    const b = document.createElement("button");
+    b.style.background = c.hex;
+    b.setAttribute("aria-label", c.nombre);
+    b.addEventListener("click", () => { colorActual = n; pintarColor(); });
+    $("m-colores").appendChild(b);
+  });
+
+  pintarColor();
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  $("m-cerrar").focus();
+}
+
+function pintarColor() {
+  const c = actual.colores[colorActual];
+  $("m-color-nombre").textContent = c.nombre;
+  $("m-colores").querySelectorAll("button").forEach((b, n) =>
+    b.classList.toggle("sel", n === colorActual));
+
+  // Foto grande + miniaturas (delante, detrás…)
+  $("m-foto").style.backgroundImage = css(c.fotos[0]);
+  $("m-minis").innerHTML = "";
+  c.fotos.forEach((url, n) => {
+    const m = document.createElement("button");
+    m.style.backgroundImage = css(url);
+    m.setAttribute("aria-label", "Foto " + (n + 1));
+    if (n === 0) m.classList.add("sel");
+    m.addEventListener("click", () => {
+      $("m-foto").style.backgroundImage = css(url);
+      $("m-minis").querySelectorAll("button").forEach(x => x.classList.remove("sel"));
+      m.classList.add("sel");
+    });
+    $("m-minis").appendChild(m);
+  });
+}
+
+function cerrar() {
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+$("m-cerrar").addEventListener("click", cerrar);
+$("m-comprar").addEventListener("click", cerrar);
+modal.addEventListener("click", e => { if (e.target === modal) cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) cerrar(); });
+</script>
 
 </body>
 </html>

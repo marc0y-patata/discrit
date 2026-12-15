@@ -329,3 +329,178 @@ section[id] {
   font-weight: 300;
   margin-bottom: 1.5rem;
 }
+
+/* Las tarjetas ahora son botones: quitamos el estilo por defecto */
+.producto {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+
+.producto-foto {
+  transition: transform 0.25s ease;
+}
+
+.producto:hover .producto-foto {
+  transform: translateY(-4px);
+}
+
+/* Ventana de detalle */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-caja {
+  position: relative;
+  background: var(--vino-oscuro);
+  border: 1px solid var(--linea);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 92vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Galería */
+.modal-foto {
+  aspect-ratio: 4 / 5;
+  background: var(--vino-claro) center / cover no-repeat;
+  border-radius: 14px;
+}
+
+.modal-miniaturas {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.modal-miniaturas button {
+  width: 64px;
+  aspect-ratio: 4 / 5;
+  background: var(--vino-claro) center / cover no-repeat;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-miniaturas button.sel {
+  border-color: var(--blanco);
+}
+
+/* Información */
+.modal-info h3 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.modal-info .precio {
+  font-size: 1.4rem;
+  color: var(--blanco);
+  margin-bottom: 1rem;
+}
+
+.modal-desc {
+  color: var(--blanco-suave);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+
+.opcion {
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.opcion > span {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.colores,
+.tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.colores button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--linea);
+  cursor: pointer;
+}
+
+.colores button.sel {
+  border-color: var(--blanco);
+  outline: 2px solid var(--vino-oscuro);
+  outline-offset: -5px;
+}
+
+.tallas button {
+  min-width: 44px;
+  padding: 0.45rem 0.8rem;
+  background: none;
+  color: var(--blanco);
+  border: 1.5px solid var(--linea);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tallas button.sel {
+  background: var(--blanco);
+  color: var(--vino);
+  border-color: var(--blanco);
+}
+
+.modal-detalles {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  color: var(--blanco-suave);
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+.modal-detalles li::before {
+  content: "✦ ";
+  font-size: 0.7rem;
+}
+
+/* Móvil: foto arriba, información debajo */
+@media (max-width: 700px) {
+  .modal-caja {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
