@@ -504,3 +504,164 @@ section[id] {
     padding: 1.25rem;
   }
 }
+
+/* Botón del carrito en el menú */
+.carrito-btn {
+  background: none;
+  border: 1.5px solid var(--blanco);
+  color: var(--blanco);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.carrito-btn:hover { background: var(--blanco); color: var(--vino); }
+
+/* .boton cuando es un <button> */
+button.boton { background: none; color: var(--blanco); font: inherit; cursor: pointer; }
+button.boton:hover { background: var(--blanco); color: var(--vino); }
+button.boton:disabled { opacity: 0.5; cursor: wait; }
+
+.aviso { min-height: 1.4em; font-size: 0.9rem; color: var(--blanco-suave); margin: 0.6rem 0; }
+
+/* Panel lateral del carrito */
+.carrito {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: flex-end;
+}
+.carrito[hidden] { display: none; }
+
+.carrito-caja {
+  background: var(--vino-oscuro);
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-left: 1px solid var(--linea);
+}
+
+.carrito-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.carrito-cab h3 { font-size: 1.5rem; }
+.carrito-cab button {
+  background: none; border: none; color: var(--blanco);
+  font-size: 2rem; line-height: 1; cursor: pointer;
+}
+
+.vacio { color: var(--blanco-suave); font-weight: 300; padding: 1rem 0; }
+
+.linea {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.linea-foto {
+  width: 70px;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  background: var(--vino-claro) center / cover no-repeat;
+  border-radius: 8px;
+}
+.linea-info { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.95rem; }
+.linea-info small { color: var(--blanco-suave); }
+
+.cant { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
+.cant button {
+  background: none; color: var(--blanco); font: inherit;
+  border: 1.5px solid var(--linea); border-radius: 6px;
+  width: 28px; height: 28px; cursor: pointer;
+}
+.cant .quitar {
+  width: auto; padding: 0 0.6rem; border: none;
+  text-decoration: underline; color: var(--blanco-suave);
+}
+
+.carrito-total { font-size: 1.2rem; margin: 1.2rem 0; }
+
+/* Formulario de envío */
+#pedido { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linea); }
+#pedido[hidden] { display: none; }
+#pedido h4 { font-size: 1.2rem; margin-bottom: 1rem; }
+#pedido label { display: block; font-size: 0.85rem; margin-bottom: 0.8rem; color: var(--blanco-suave); }
+#pedido input:not([type="checkbox"]),
+#pedido textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  color: var(--blanco);
+  font: inherit;
+}
+#pedido input:focus, #pedido textarea:focus { outline: 2px solid var(--blanco); outline-offset: 1px; }
+#pedido .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+#pedido .check { display: flex; gap: 0.6rem; align-items: flex-start; }
+#pedido .check a { text-decoration: underline; }
+
+/* Aviso final centrado */
+.final {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.final[hidden] { display: none; }
+
+.final-caja {
+  position: relative;
+  background: var(--vino-oscuro);
+  border: 1px solid var(--linea);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 460px;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+}
+.final-caja h3 { font-size: 1.7rem; font-weight: 600; margin-bottom: 0.8rem; }
+.final-caja p { color: var(--blanco-suave); font-weight: 300; margin-bottom: 1.5rem; }
+.final-caja p b { color: var(--blanco); font-weight: 600; word-break: break-all; }
+
+.final-x {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.op {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.7rem;
+  border: 1.5px solid var(--linea);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.op:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--blanco); }
+.op input { width: 20px; height: 20px; accent-color: var(--blanco); cursor: pointer; }
